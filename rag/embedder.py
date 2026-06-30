@@ -1,13 +1,11 @@
-from langchain_community.embeddings import HuggingFaceInferenceAPIEmbeddings
+from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_community.vectorstores import Chroma
 import hashlib
-import os
 
 
 def get_embeddings():
-    """Use HuggingFace's hosted inference API instead of a local model."""
-    return HuggingFaceInferenceAPIEmbeddings(
-        api_key=os.getenv("HF_TOKEN"),
+    """Use a local embedding model — no API key needed."""
+    return HuggingFaceEmbeddings(
         model_name="sentence-transformers/all-MiniLM-L6-v2",
     )
 
